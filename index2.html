@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pledge Ventures | Estruturação de Empresas e Conta em Dólar nos EUA</title>
+    <meta name="description" content="Estruture sua LLC, EIN, conta bancária americana sem SSN, Stripe e compliance internacional sem sair do Brasil. 230+ operações estruturadas.">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'pledge-red': '#E30613',
+                        'pledge-navy': '#05162E',
+                        'pledge-blue': '#002D62',
+                        'pledge-gold': '#D99B26',
+                        'pledge-light': '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .diag-panel { display: none; }
+        .diag-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .faq-answer { display: none; }
+        .faq-item.open .faq-answer { display: block; }
+        .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="bg-pledge-light text-pledge-navy font-sans antialiased selection:bg-pledge-red selection:text-white">
+
+    <!-- Banner contextual discreto (exibido quando vem via QR Code do Bar) -->
+    <div id="source-banner" class="hidden bg-pledge-navy text-white text-xs py-2 px-4 text-center border-b border-white/10">
+        <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-pledge-red inline-block"></span>
+            <span id="source-banner-text">Acesso via QR Code • Faça seu diagnóstico rápido abaixo em menos de 1 minuto.</span>
+        </span>
+    </div>
+
+    <!-- Navegação -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#topo" class="flex items-center gap-2.5 group" aria-label="Pledge Ventures Início">
+                <!-- Logo Vetorial Pledge -->
+                <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="flex-shrink-0">
+                    <rect x="2" y="24" width="8" height="8" rx="1.2" fill="#E30613"/>
+                    <rect x="13" y="14" width="8" height="8" rx="1.2" fill="#E30613"/>
+                    <rect x="13" y="24" width="8" height="8" rx="1.2" fill="#E30613"/>
+                    <rect x="24" y="4" width="8" height="8" rx="1.2" fill="#E30613"/>
+                    <rect x="24" y="14" width="8" height="8" rx="1.2" fill="#E30613"/>
+                    <polygon points="28,23.5 29.2,26.8 32.6,26.8 29.8,28.8 30.9,32 28,30 25.1,32 26.2,28.8 23.4,26.8 26.8,26.8" fill="#05162E"/>
+                </svg>
+                <div class="leading-none">
+                    <span class="text-lg sm:text-xl font-black tracking-tight text-pledge-navy">PLEDGE</span><span class="text-lg sm:text-xl font-black tracking-tight text-pledge-red">VENTURES</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#diagnostico" class="hover:text-pledge-navy transition">Diagnóstico 1 min</a>
+                <a href="#diferenciais" class="hover:text-pledge-navy transition">Por que a Pledge</a>
+                <a href="#simulador" class="hover:text-pledge-navy transition">Simulador</a>
+                <a href="#duvidas" class="hover:text-pledge-navy transition">Dúvidas</a>
+            </nav>
+
+            <button id="nav-whatsapp-btn" type="button" class="bg-pledge-navy hover:bg-pledge-blue text-white px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition shadow-sm inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="message-circle" class="w-4 h-4 text-green-400"></i>
+                <span>Falar no WhatsApp</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="topo" class="relative overflow-hidden bg-pledge-navy text-white">
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 18% 20%, #1d4ed8 0%, transparent 45%), radial-gradient(circle at 85% 80%, #E30613 0%, transparent 40%);"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-slate-100 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-6">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-pledge-red"></i>
+                <span>230+ empresas estruturadas nos Estados Unidos</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.1] max-w-4xl mx-auto mb-5">
+                Estruture sua empresa e patrimônio em dólar nos EUA.
+            </h1>
+
+            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-9 leading-relaxed">
+                LLC, EIN, conta bancária americana sem SSN, Stripe e compliance completo. Sem sair do Brasil, com assessoria real do início ao fim.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a href="#diagnostico" class="w-full sm:w-auto bg-pledge-red hover:bg-red-700 text-white px-7 py-4 rounded-xl text-base font-extrabold transition shadow-lg shadow-red-900/30 inline-flex items-center justify-center gap-2">
+                    <span>Fazer diagnóstico em 1 minuto</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#simulador" class="w-full sm:w-auto bg-white/10 hover:bg-white/15 border border-white/20 text-white px-7 py-4 rounded-xl text-base font-bold transition inline-flex items-center justify-center gap-2">
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                    <span>Simular planos e valores</span>
+                </a>
+            </div>
+
+            <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-xs sm:text-sm text-slate-300">
+                <div class="flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                    <span>Sem precisar de visto ou SSN</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                    <span>Bancarização e dossiê KYC</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                    <span>Atendimento direto em português</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 1: DIAGNÓSTICO INTERATIVO DE 60 SEGUNDOS -->
+    <section id="diagnostico" class="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 relative z-10 pb-16">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-100 mb-7">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-pledge-red">Diagnóstico gratuito</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-pledge-navy mt-1">Descubra se faz sentido para o seu momento</h2>
+                </div>
+                <div id="diag-step-badge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full self-start sm:self-center whitespace-nowrap">
+                    Pergunta 1 de 3
+                </div>
+            </div>
+
+            <!-- Barra de progresso -->
+            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-8">
+                <div id="diag-progress" class="h-full bg-pledge-red transition-all duration-300 rounded-full" style="width: 33%;"></div>
+            </div>
+
+            <!-- Pergunta 1 -->
+            <div id="diag-q1" class="diag-panel active">
+                <h3 class="text-lg font-bold text-pledge-navy mb-4">1. Qual é o seu objetivo principal hoje?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" data-q="goal" data-val="patrimonio" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-start gap-3 cursor-pointer">
+                        <div class="w-9 h-9 rounded-lg bg-blue-50 text-pledge-blue flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Proteção patrimonial e conta em dólar</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Dolarizar reservas, investir fora ou estruturar holding.</div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-q="goal" data-val="servicos" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-start gap-3 cursor-pointer">
+                        <div class="w-9 h-9 rounded-lg bg-red-50 text-pledge-red flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Receber do exterior (TI, SaaS, serviços)</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Faturar em dólar, usar Stripe US ou receber de clientes globais.</div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-q="goal" data-val="comercio" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-start gap-3 cursor-pointer">
+                        <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="package" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Vender, importar ou expandir nos EUA</div>
+                            <div class="text-xs text-slate-500 mt-0.5">E-commerce, operação comercial ou presença no mercado americano.</div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-q="goal" data-val="destravar" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-start gap-3 cursor-pointer">
+                        <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Destravar banco, Stripe ou LLC parada</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Já tenho empresa aberta e preciso regularizar ou bancarizar.</div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-q="goal" data-val="parceria" class="diag-opt sm:col-span-2 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-start gap-3 cursor-pointer">
+                        <div class="w-9 h-9 rounded-lg bg-slate-100 text-pledge-navy flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="handshake" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Sou contador, advogado ou consultor</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Quero um parceiro técnico nos EUA para atender minha carteira de clientes.</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pergunta 2 -->
+            <div id="diag-q2" class="diag-panel">
+                <h3 class="text-lg font-bold text-pledge-navy mb-4">2. Em que momento você está agora?</h3>
+                <div class="grid grid-cols-1 gap-3">
+                    <button type="button" data-q="timing" data-val="curiosidade" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Só entendendo como funciona (curiosidade)</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Quero saber custos, regras e se vale a pena para o meu caso.</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                    </button>
+
+                    <button type="button" data-q="timing" data-val="planejando" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Quero estruturar nos próximos 30 a 90 dias</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Estou planejando dar esse passo em breve.</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                    </button>
+
+                    <button type="button" data-q="timing" data-val="urgente" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Preciso resolver com urgência</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Já tenho recebimento, contrato ou pendência aguardando estrutura.</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                    </button>
+                </div>
+                <button type="button" id="diag-back-2" class="mt-5 text-xs font-bold text-slate-500 hover:text-pledge-navy inline-flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar
+                </button>
+            </div>
+
+            <!-- Pergunta 3 -->
+            <div id="diag-q3" class="diag-panel">
+                <h3 class="text-lg font-bold text-pledge-navy mb-4">3. Qual é a sua situação atual nos EUA?</h3>
+                <div class="grid grid-cols-1 gap-3">
+                    <button type="button" data-q="status" data-val="zero" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Ainda não tenho empresa nem conta bancária nos EUA</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Vou começar a estrutura do zero.</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                    </button>
+
+                    <button type="button" data-q="status" data-val="parcial" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Já tenho LLC aberta, mas travei no banco, Stripe ou manutenção</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Preciso destravar a operação ou regularizar pendências.</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                    </button>
+
+                    <button type="button" data-q="status" data-val="operando" class="diag-opt text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pledge-navy hover:bg-slate-50 transition flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <div class="font-bold text-sm text-pledge-navy">Já opero nos EUA e busco compliance, IRS ou lastro em cripto</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Quero suporte técnico para escalar ou blindar a estrutura atual.</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                    </button>
+                </div>
+                <button type="button" id="diag-back-3" class="mt-5 text-xs font-bold text-slate-500 hover:text-pledge-navy inline-flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar
+                </button>
+            </div>
+
+            <!-- Resultado Personalizado -->
+            <div id="diag-result" class="diag-panel">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">Recomendação inicial</span>
+                        <span id="res-timeline" class="text-xs font-bold text-slate-500">Prazo médio: ~21 dias</span>
+                    </div>
+                    <h3 id="res-title" class="text-xl sm:text-2xl font-black text-pledge-navy mb-2">LLC em Wyoming + Bancarização US</h3>
+                    <p id="res-summary" class="text-sm text-slate-700 leading-relaxed mb-4"></p>
+
+                    <div class="bg-white border-l-4 border-pledge-red rounded-r-lg p-4 mb-5">
+                        <div class="text-xs font-extrabold uppercase text-pledge-red mb-1">Ponto de atenção crítico</div>
+                        <p id="res-warning" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="button" id="res-whatsapp-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3.5 rounded-xl text-sm font-extrabold transition shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Receber análise gratuita no WhatsApp</span>
+                        </button>
+                        <button type="button" id="res-apply-sim-btn" class="bg-pledge-navy hover:bg-pledge-blue text-white px-5 py-3.5 rounded-xl text-sm font-bold transition inline-flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                            <span>Simular este cenário</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-between items-center">
+                    <button type="button" id="diag-reset-btn" class="text-xs font-bold text-slate-500 hover:text-pledge-navy inline-flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Refazer diagnóstico
+                    </button>
+                    <span class="text-xs text-slate-400">Sem compromisso. Resposta direta com consultor.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: AUTORIDADE & DIFERENCIAÇÃO -->
+    <section id="diferenciais" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pledge-red">Por que a Pledge Ventures</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-pledge-navy mt-1">Abrir o papel é fácil. O difícil é fazer a operação funcionar.</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-3">
+                Plataformas automáticas entregam um certificado e somem. A Pledge estrutura o conjunto completo para você operar em dólar sem surpresas.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-pledge-blue flex items-center justify-center mb-4">
+                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-pledge-navy mb-2">Bancarização real sem SSN</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Montamos o dossiê de KYC e direcionamos sua LLC para canais bancários americanos que realmente aceitam sócios residentes no Brasil.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-red-50 text-pledge-red flex items-center justify-center mb-4">
+                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-pledge-navy mb-2">Stripe US e gateways sem bloqueio</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Alinhamos estado de registro, objeto social e documentação antes de solicitar a conta para evitar travamentos no meio da operação.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-pledge-navy mb-2">Compliance, Reinstatement e Cripto</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Da regularização de LLCs paradas (Annual Report e IRS) à integralização de capital com lastro em criptoativos e suporte para contadores parceiros.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: SIMULADOR TRANSPARENTE DE INVESTIMENTO -->
+    <section id="simulador" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+        <div class="mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pledge-red">Transparência total</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-pledge-navy mt-1">Simulador de estruturação nos EUA</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">
+                Monte o cenário ideal e veja a estimativa em dólar e em real com a cotação PTAX do Banco Central. Sem preencher CPF nem cartão.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <!-- Coluna de Configuração -->
+            <div class="lg:col-span-2 space-y-6">
+
+                <!-- 1. Entidade e Estado -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+                    <h3 class="font-extrabold text-base text-pledge-navy flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-pledge-navy text-white text-xs inline-flex items-center justify-center">1</span>
+                        Entidade e estado de registro
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label id="lbl-llc" class="border-2 border-pledge-red bg-red-50/40 p-4 rounded-xl cursor-pointer flex items-center justify-between transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="simEntity" value="LLC" checked class="accent-pledge-red w-4 h-4">
+                                <div>
+                                    <div class="font-bold text-sm text-pledge-navy">LLC</div>
+                                    <div class="text-xs text-slate-500">Flexível e enxuta para brasileiros</div>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-extrabold uppercase bg-pledge-red text-white px-2 py-0.5 rounded-full">Popular</span>
+                        </label>
+
+                        <label id="lbl-ccorp" class="border-2 border-slate-200 p-4 rounded-xl cursor-pointer flex items-center justify-between transition hover:border-slate-300">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="simEntity" value="C-Corp" class="accent-pledge-red w-4 h-4">
+                                <div>
+                                    <div class="font-bold text-sm text-pledge-navy">C-Corp</div>
+                                    <div class="text-xs text-slate-500">Para startups buscando VC nos EUA</div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer">
+                        <input type="checkbox" id="sim-nonprofit" class="accent-pledge-red w-4 h-4 rounded">
+                        <span>Projeto sem fins lucrativos / ONG (501(c)3)</span>
+                    </label>
+
+                    <div>
+                        <label for="sim-state" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Estado de registro (taxa estatal inclusa no cálculo)</label>
+                        <select id="sim-state" class="w-full p-3.5 border border-slate-300 rounded-xl bg-white text-sm font-semibold text-pledge-navy focus:outline-none focus:ring-2 focus:ring-pledge-navy">
+                            <option value="Wyoming" data-fee="100" selected>Wyoming — Taxa estatal: US$ 100 (Privacidade e custo enxuto)</option>
+                            <option value="Delaware" data-fee="110">Delaware — Taxa estatal: US$ 110 (Padrão para startups e investidores)</option>
+                            <option value="Florida" data-fee="125">Flórida — Taxa estatal: US$ 125 (Operação comercial e presença física)</option>
+                            <option value="New Mexico" data-fee="50">New Mexico — Taxa estatal: US$ 50 (Menor taxa inicial)</option>
+                            <option value="Texas" data-fee="300">Texas — Taxa estatal: US$ 300 (Operação local no Texas)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 2. Planos -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+                    <h3 class="font-extrabold text-base text-pledge-navy flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-pledge-navy text-white text-xs inline-flex items-center justify-center">2</span>
+                        Pacote de estruturação
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <button type="button" data-plan="starter" id="plan-starter" class="plan-card text-left border-2 border-slate-200 rounded-xl p-4 hover:border-slate-300 transition flex flex-col cursor-pointer">
+                            <div class="font-extrabold text-pledge-navy">Starter</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Essencial para começar</div>
+                            <div class="text-2xl font-black text-pledge-navy mt-3 mb-3">US$ 497</div>
+                            <ul class="space-y-1.5 text-xs text-slate-600 flex-1">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5"></i>Formação da empresa</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5"></i>EIN padrão (IRS)</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5"></i>Agente Registrado (1 ano)</li>
+                            </ul>
+                        </button>
+
+                        <button type="button" data-plan="pro" id="plan-pro" class="plan-card text-left border-2 border-pledge-red bg-red-50/30 rounded-xl p-4 relative shadow-sm transition flex flex-col cursor-pointer">
+                            <span class="absolute -top-2.5 right-3 bg-pledge-red text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Mais escolhido</span>
+                            <div class="font-extrabold text-pledge-navy">Pro</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Operação completa e bancarizada</div>
+                            <div class="text-2xl font-black text-pledge-navy mt-3 mb-3">US$ 890</div>
+                            <ul class="space-y-1.5 text-xs text-slate-700 font-medium flex-1">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-pledge-red flex-shrink-0 mt-0.5"></i>Tudo do Starter</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-pledge-red flex-shrink-0 mt-0.5"></i>Endereço virtual nos EUA</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-pledge-red flex-shrink-0 mt-0.5"></i>EIN acelerado + Dossiê KYC</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-pledge-red flex-shrink-0 mt-0.5"></i>Conta bancária empresarial US</li>
+                            </ul>
+                        </button>
+
+                        <button type="button" data-plan="business" id="plan-business" class="plan-card text-left border-2 border-slate-200 rounded-xl p-4 hover:border-slate-300 transition flex flex-col cursor-pointer">
+                            <div class="font-extrabold text-pledge-navy">Business Global</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Escala, Stripe e suporte fiscal</div>
+                            <div class="text-2xl font-black text-pledge-navy mt-3 mb-3">US$ 1.490</div>
+                            <ul class="space-y-1.5 text-xs text-slate-600 flex-1">
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5"></i>Tudo do plano Pro</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5"></i>Setup Stripe US e pagamentos</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5"></i>Pacote fiscal IRS + suporte VIP</li>
+                                <li class="flex items-start gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5"></i>Assessoria estratégica</li>
+                            </ul>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Sócios e Pagamento -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-extrabold text-sm text-pledge-navy mb-2">Sócios adicionais (+US$ 50 cada)</h3>
+                        <p class="text-xs text-slate-500 mb-3">O fundador principal já está incluso no pacote.</p>
+                        <div class="inline-flex items-center gap-3 border border-slate-200 rounded-xl p-1.5 bg-slate-50">
+                            <button type="button" id="partners-minus" class="w-9 h-9 rounded-lg bg-white border border-slate-200 font-bold text-lg hover:bg-slate-100 transition cursor-pointer" aria-label="Remover sócio">-</button>
+                            <span id="partners-display" class="w-8 text-center font-black text-pledge-navy">0</span>
+                            <button type="button" id="partners-plus" class="w-9 h-9 rounded-lg bg-white border border-slate-200 font-bold text-lg hover:bg-slate-100 transition cursor-pointer" aria-label="Adicionar sócio">+</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-sm text-pledge-navy mb-2">Condição de pagamento</h3>
+                        <div class="space-y-2 text-xs font-semibold">
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="simPay" value="pix" checked class="accent-pledge-red">
+                                <span>PIX à vista</span>
+                                <span class="ml-auto bg-emerald-100 text-emerald-700 font-extrabold px-2 py-0.5 rounded text-[10px]">10% OFF</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="simPay" value="credit" class="accent-pledge-red">
+                                <span>Cartão de crédito (até 6x s/ juros)</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
+                                <input type="radio" name="simPay" value="boleto" class="accent-pledge-red">
+                                <span>Boleto (até 3x s/ juros)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna de Resumo -->
+            <aside class="lg:sticky lg:top-24 bg-white rounded-2xl p-6 border border-slate-200 shadow-lg">
+                <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                    <h3 class="font-black text-lg text-pledge-navy">Resumo estimado</h3>
+                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Garantia 100%</span>
+                </div>
+
+                <div class="space-y-3 text-sm mb-5">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Estrutura</span>
+                        <span id="sum-structure" class="font-bold text-pledge-navy">LLC em Wyoming</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span id="sum-plan-label" class="text-slate-500">Plano Pro</span>
+                        <span id="sum-plan-usd" class="font-bold text-pledge-navy">US$ 890</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span id="sum-state-label" class="text-slate-500">Taxa estatal (Wyoming)</span>
+                        <span id="sum-state-usd" class="font-bold text-pledge-navy">US$ 100</span>
+                    </div>
+                    <div id="sum-partners-row" class="hidden justify-between">
+                        <span id="sum-partners-label" class="text-slate-500">Sócios adicionais</span>
+                        <span id="sum-partners-usd" class="font-bold text-pledge-navy">US$ 0</span>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-200 pt-4 space-y-2 text-sm">
+                    <div class="flex justify-between text-slate-600">
+                        <span>Subtotal em dólar</span>
+                        <span id="sum-subtotal-usd" class="font-bold">US$ 990,00</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span id="sum-fx-label">Câmbio PTAX (BCB)</span>
+                        <span id="sum-fx-rate">R$ 5,80</span>
+                    </div>
+                    <div id="sum-pix-row" class="flex justify-between text-emerald-700 font-bold text-xs">
+                        <span>Desconto PIX (10%)</span>
+                        <span id="sum-pix-val">- R$ 0,00</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-200">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Investimento estimado</div>
+                    <div id="sum-total-brl" class="text-3xl font-black text-pledge-navy mt-1">R$ 0,00</div>
+                    <div id="sum-pay-note" class="text-xs text-slate-500 mt-1">Valor à vista no PIX com 10% de desconto.</div>
+                </div>
+
+                <div class="mt-6 space-y-2.5">
+                    <button type="button" id="sim-whatsapp-btn" class="w-full bg-pledge-red hover:bg-red-700 text-white py-3.5 px-4 rounded-xl font-extrabold text-sm transition shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Enviar simulação no WhatsApp</span>
+                    </button>
+                    <button type="button" id="sim-copy-btn" class="w-full bg-slate-100 hover:bg-slate-200 text-pledge-navy py-2.5 px-4 rounded-xl font-bold text-xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copiar resumo da simulação</span>
+                    </button>
+                </div>
+
+                <p class="text-[11px] text-slate-400 leading-relaxed mt-4">
+                    Se o estado americano recusar o registro por qualquer motivo, devolvemos 100% do valor pago.
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: FAQ RÁPIDO -->
+    <section id="duvidas" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 pb-20">
+        <div class="text-center mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pledge-red">Dúvidas frequentes</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-pledge-navy mt-1">O que todo mundo pergunta antes de começar</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+            <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full text-left px-5 py-4 font-bold text-sm sm:text-base text-pledge-navy flex items-center justify-between gap-4 cursor-pointer">
+                    <span>Preciso morar nos EUA, ter visto americano ou SSN?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    Não. Brasileiros residentes no Brasil podem abrir 100% de uma LLC americana, emitir o EIN junto ao IRS e abrir conta bancária empresarial em dólar totalmente a distância, sem visto e sem SSN.
+                </div>
+            </div>
+
+            <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full text-left px-5 py-4 font-bold text-sm sm:text-base text-pledge-navy flex items-center justify-between gap-4 cursor-pointer">
+                    <span>É legal ter empresa e conta em dólar morando no Brasil?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    Sim, é 100% legal. Basta declarar a participação societária e os saldos corretamente no Imposto de Renda no Brasil (e cumprir as obrigações anuais nos EUA). Trabalhamos inclusive em conjunto com o seu contador brasileiro.
+                </div>
+            </div>
+
+            <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full text-left px-5 py-4 font-bold text-sm sm:text-base text-pledge-navy flex items-center justify-between gap-4 cursor-pointer">
+                    <span>Qual é o prazo médio para a empresa e a conta ficarem prontas?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    O prazo médio completo de estruturação (registro estadual, emissão do EIN e envio do dossiê bancário) fica em torno de 21 dias, variando conforme o estado escolhido e o pacote contratado.
+                </div>
+            </div>
+
+            <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden">
+                <button type="button" class="faq-toggle w-full text-left px-5 py-4 font-bold text-sm sm:text-base text-pledge-navy flex items-center justify-between gap-4 cursor-pointer">
+                    <span>Já tenho uma LLC aberta, mas travei no banco ou está parada. Vocês ajudam?</span>
+                    <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 transition-transform flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+                    Sim. Atuamos em regularização (Reinstatement), atualização de Annual Report, revisão de compliance para Stripe e estruturação de dossiê KYC para abertura de conta bancária empresarial.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-pledge-navy text-slate-400 py-10 px-4 sm:px-6 border-t border-white/10">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-left">
+                <div class="text-white font-black tracking-tight text-sm">PLEDGE <span class="text-pledge-red">VENTURES</span></div>
+                <p class="mt-1">&copy; 2026 Pledge Business Technology &amp; Consulting. Todos os direitos reservados.</p>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://www.instagram.com/pledge.ventures/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition inline-flex items-center gap-1.5">
+                    <i data-lucide="instagram" class="w-4 h-4"></i> @pledge.ventures
+                </a>
+                <button type="button" id="open-legal-btn" class="hover:text-white transition cursor-pointer">Termos e Privacidade</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Termos e Privacidade -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <button type="button" id="close-legal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-pledge-navy cursor-pointer" aria-label="Fechar">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-lg font-black text-pledge-navy mb-3">Termos de Uso e Privacidade</h3>
+            <div class="text-xs sm:text-sm text-slate-600 space-y-3 leading-relaxed">
+                <p>A <strong>Pledge Business Technology &amp; Consulting</strong> atua na consultoria de estruturação societária, bancarização e compliance administrativo para empresas brasileiras nos Estados Unidos.</p>
+                <p>Esta página não coleta nem armazena CPF, dados bancários ou informações sensíveis em banco de dados. As respostas do diagnóstico e da simulação ficam apenas no seu navegador e só são compartilhadas quando você clica para iniciar atendimento no WhatsApp.</p>
+                <p>Os valores em reais apresentados no simulador são estimativas baseadas na cotação PTAX pública do Banco Central do Brasil e podem variar conforme a taxa vigente na data de contratação.</p>
+            </div>
+            <button type="button" id="ok-legal-btn" class="mt-5 w-full bg-pledge-navy text-white py-2.5 rounded-xl font-bold text-sm hover:bg-pledge-blue transition cursor-pointer">Entendi</button>
+        </div>
+    </div>
+
+    <!-- Toast de feedback -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-pledge-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        Resumo copiado para a área de transferência!
+    </div>
+
+    <script>
+        (function () {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            const WHATSAPP_NUMBER = '5519981819846';
+
+            // Detecção automática de origem via URL (?src=bar ou ?utm_source=...)
+            const params = new URLSearchParams(window.location.search);
+            const srcParam = (params.get('src') || params.get('utm_source') || '').toLowerCase();
+            let trafficSource = 'Instagram / Link da Bio';
+            if (srcParam === 'bar' || srcParam.includes('wilmar') || srcParam.includes('lona')) {
+                trafficSource = 'QR Code Lona - Bar do Wilmar (Cataguases)';
+                const banner = document.getElementById('source-banner');
+                if (banner) banner.classList.remove('hidden');
+            } else if (srcParam) {
+                trafficSource = 'Campanha (' + srcParam + ')';
+            }
+
+            // Estado do Diagnóstico
+            const diagState = {
+                goal: null,
+                timing: null,
+                status: null,
+                recommendedState: 'Wyoming',
+                recommendedPlan: 'pro',
+                recommendedTitle: ''
+            };
+
+            const goalLabels = {
+                patrimonio: 'Proteção patrimonial e conta em dólar',
+                servicos: 'Receber do exterior (SaaS, TI, serviços)',
+                comercio: 'Vender, importar ou expandir nos EUA',
+                destravar: 'Destravar banco, Stripe ou LLC parada',
+                parceria: 'Parceria B2B2C (Contador / Consultor)'
+            };
+
+            const timingLabels = {
+                curiosidade: 'Apenas entendendo como funciona',
+                planejando: 'Nos próximos 30 a 90 dias',
+                urgente: 'Com urgência'
+            };
+
+            const statusLabels = {
+                zero: 'Ainda sem empresa ou conta nos EUA',
+                parcial: 'Já tem LLC, mas travou no banco/Stripe ou parada',
+                operando: 'Já opera nos EUA (compliance/IRS/cripto)'
+            };
+
+            function showDiagPanel(panelId, stepNum) {
+                ['diag-q1', 'diag-q2', 'diag-q3', 'diag-result'].forEach(function (id) {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('active', id === panelId);
+                });
+                const badge = document.getElementById('diag-step-badge');
+                const bar = document.getElementById('diag-progress');
+                if (stepNum <= 3) {
+                    if (badge) badge.textContent = 'Pergunta ' + stepNum + ' de 3';
+                    if (bar) bar.style.width = (stepNum * 33) + '%';
+                } else {
+                    if (badge) badge.textContent = 'Diagnóstico pronto';
+                    if (bar) bar.style.width = '100%';
+                }
+            }
+
+            function buildDiagnosticRecommendation() {
+                let title = 'LLC em Wyoming + Conta Bancária US';
+                let summary = 'Wyoming oferece privacidade societária, manutenção anual enxuta e zero imposto estadual sobre renda fora do estado, ideal para brasileiros que querem operar e proteger patrimônio em dólar.';
+                let warning = 'Abrir a LLC sem montar o dossiê de KYC corretamente costuma gerar recusa na abertura da conta americana. Estruture empresa, EIN e banco juntos desde o primeiro dia.';
+                let timeline = 'Prazo médio: ~21 dias';
+                let recState = 'Wyoming';
+                let recPlan = 'pro';
+
+                if (diagState.goal === 'parceria') {
+                    title = 'Programa de Parceria B2B2C Pledge';
+                    summary = 'Atuamos nos bastidores cuidando de formação de LLC, EIN, bancarização e compliance americano para seus clientes, sem concorrer com o seu trabalho contábil ou jurídico no Brasil.';
+                    warning = 'Estruturas mal orientadas geram retrabalho no Imposto de Renda do cliente. Alinhamos o fluxo Brasil-EUA junto com o seu escritório antes da abertura.';
+                    timeline = 'Modelo sob medida para parceiros';
+                    recState = 'Wyoming';
+                    recPlan = 'pro';
+                } else if (diagState.goal === 'destravar' || diagState.status === 'parcial') {
+                    title = 'Diagnóstico de Bancarização, Stripe ou Reinstatement';
+                    summary = 'Antes de abrir outra empresa, revisamos a situação da sua LLC atual no estado americano, corrigimos pendências de Annual Report/EIN e montamos um novo dossiê bancário e de compliance.';
+                    warning = 'LLCs inativas acumulam multas estaduais e podem perder proteção jurídica. Consultar o status oficial antes de tentar abrir conta economiza tempo e taxas.';
+                    timeline = 'Análise inicial em até 24h úteis';
+                    recState = 'Wyoming';
+                    recPlan = 'pro';
+                } else if (diagState.goal === 'servicos') {
+                    title = 'LLC em Wyoming ou Delaware + Stripe US';
+                    summary = 'Ideal para devs, SaaS, agências e infoprodutores que faturam em dólar. Permite emitir invoice americana, receber via ACH/Wire e integrar gateways globais sem burocracia.';
+                    warning = 'Modelos que intermediam pagamentos de terceiros ou têm objeto social genérico sofrem bloqueio na Stripe. O enquadramento correto antes do cadastro evita perda de receita.';
+                    timeline = 'Prazo médio: ~21 dias';
+                    recState = 'Delaware';
+                    recPlan = 'business';
+                } else if (diagState.goal === 'comercio') {
+                    title = 'LLC na Flórida ou Wyoming + Operação Comercial';
+                    summary = 'Para quem vai importar, exportar ou vender produtos nos EUA, a escolha entre Flórida (presença comercial/logística) e Wyoming (e-commerce remoto) define seu custo anual e carga de Sales Tax.';
+                    warning = 'Cada estado americano possui regras próprias de imposto sobre vendas (Sales Tax). Escolher o estado errado encarece a operação sem necessidade.';
+                    timeline = 'Prazo médio: ~21 dias';
+                    recState = 'Florida';
+                    recPlan = 'business';
+                } else if (diagState.status === 'operando') {
+                    title = 'Assessoria de Compliance, IRS e Lastro em Cripto';
+                    summary = 'Para operações já ativas, organizamos obrigações anuais junto ao IRS, dossiês de KYC bancário e estruturas de integralização de capital com lastro em criptoativos.';
+                    warning = 'O atraso em declarações informativas de LLCs com sócio estrangeiro (como o Form 5472) pode gerar penalidades elevadas no IRS. Manter o calendário em dia é essencial.';
+                    timeline = 'Atendimento consultivo prioritário';
+                    recState = 'Wyoming';
+                    recPlan = 'business';
+                }
+
+                diagState.recommendedState = recState;
+                diagState.recommendedPlan = recPlan;
+                diagState.recommendedTitle = title;
+
+                document.getElementById('res-title').textContent = title;
+                document.getElementById('res-summary').textContent = summary;
+                document.getElementById('res-warning').textContent = warning;
+                document.getElementById('res-timeline').textContent = timeline;
+            }
+
+            document.querySelectorAll('.diag-opt').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const q = btn.getAttribute('data-q');
+                    const val = btn.getAttribute('data-val');
+                    diagState[q] = val;
+                    if (q === 'goal') {
+                        showDiagPanel('diag-q2', 2);
+                    } else if (q === 'timing') {
+                        showDiagPanel('diag-q3', 3);
+                    } else if (q === 'status') {
+                        buildDiagnosticRecommendation();
+                        showDiagPanel('diag-result', 4);
+                    }
+                });
+            });
+
+            document.getElementById('diag-back-2').addEventListener('click', function () {
+                showDiagPanel('diag-q1', 1);
+            });
+            document.getElementById('diag-back-3').addEventListener('click', function () {
+                showDiagPanel('diag-q2', 2);
+            });
+            document.getElementById('diag-reset-btn').addEventListener('click', function () {
+                diagState.goal = null;
+                diagState.timing = null;
+                diagState.status = null;
+                showDiagPanel('diag-q1', 1);
+            });
+
+            document.getElementById('res-whatsapp-btn').addEventListener('click', function () {
+                const msg =
+                    'Olá! Fiz o diagnóstico rápido na página da Pledge Ventures.\n\n' +
+                    '*Meu perfil:*\n' +
+                    '- Objetivo: ' + (goalLabels[diagState.goal] || 'Não informado') + '\n' +
+                    '- Momento: ' + (timingLabels[diagState.timing] || 'Não informado') + '\n' +
+                    '- Situação atual: ' + (statusLabels[diagState.status] || 'Não informado') + '\n' +
+                    '- Sugestão inicial: ' + diagState.recommendedTitle + '\n' +
+                    '- Origem: ' + trafficSource;
+                window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+            });
+
+            // Estado do Simulador
+            const simState = {
+                entity: 'LLC',
+                nonProfit: false,
+                state: 'Wyoming',
+                stateFee: 100,
+                plan: 'pro',
+                planPrice: 890,
+                partners: 0,
+                payment: 'pix',
+                fxRate: 5.80,
+                fxLive: false
+            };
+
+            const planMeta = {
+                starter: { name: 'Plano Starter', price: 497 },
+                pro: { name: 'Plano Pro', price: 890 },
+                business: { name: 'Plano Business Global', price: 1490 }
+            };
+
+            function formatBRL(val) {
+                return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function formatUSD(val) {
+                return 'US$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function renderSimulator() {
+                const lblLlc = document.getElementById('lbl-llc');
+                const lblCcorp = document.getElementById('lbl-ccorp');
+                lblLlc.className = simState.entity === 'LLC'
+                    ? 'border-2 border-pledge-red bg-red-50/40 p-4 rounded-xl cursor-pointer flex items-center justify-between transition'
+                    : 'border-2 border-slate-200 p-4 rounded-xl cursor-pointer flex items-center justify-between transition hover:border-slate-300';
+                lblCcorp.className = simState.entity === 'C-Corp'
+                    ? 'border-2 border-pledge-red bg-red-50/40 p-4 rounded-xl cursor-pointer flex items-center justify-between transition'
+                    : 'border-2 border-slate-200 p-4 rounded-xl cursor-pointer flex items-center justify-between transition hover:border-slate-300';
+
+                ['starter', 'pro', 'business'].forEach(function (key) {
+                    const card = document.getElementById('plan-' + key);
+                    if (!card) return;
+                    if (simState.plan === key) {
+                        card.classList.remove('border-slate-200', 'hover:border-slate-300');
+                        card.classList.add('border-pledge-red', 'bg-red-50/30', 'shadow-sm');
+                    } else {
+                        card.classList.remove('border-pledge-red', 'bg-red-50/30', 'shadow-sm');
+                        card.classList.add('border-slate-200', 'hover:border-slate-300');
+                    }
+                });
+
+                document.getElementById('partners-display').textContent = String(simState.partners);
+
+                const entityText = simState.nonProfit ? 'ONG 501(c)3' : simState.entity;
+                document.getElementById('sum-structure').textContent = entityText + ' em ' + simState.state;
+                document.getElementById('sum-plan-label').textContent = planMeta[simState.plan].name;
+                document.getElementById('sum-plan-usd').textContent = 'US$ ' + simState.planPrice.toLocaleString('pt-BR');
+                document.getElementById('sum-state-label').textContent = 'Taxa estatal (' + simState.state + ')';
+                document.getElementById('sum-state-usd').textContent = 'US$ ' + simState.stateFee;
+
+                const partnersRow = document.getElementById('sum-partners-row');
+                const partnersFee = simState.partners * 50;
+                if (simState.partners > 0) {
+                    partnersRow.classList.remove('hidden');
+                    partnersRow.classList.add('flex');
+                    document.getElementById('sum-partners-label').textContent = 'Sócios adicionais (' + simState.partners + ')';
+                    document.getElementById('sum-partners-usd').textContent = 'US$ ' + partnersFee;
+                } else {
+                    partnersRow.classList.add('hidden');
+                    partnersRow.classList.remove('flex');
+                }
+
+                const totalUSD = simState.planPrice + simState.stateFee + partnersFee;
+                const rawBRL = totalUSD * simState.fxRate;
+                let finalBRL = rawBRL;
+
+                document.getElementById('sum-subtotal-usd').textContent = formatUSD(totalUSD);
+                document.getElementById('sum-fx-label').textContent = simState.fxLive ? 'Câmbio PTAX ao vivo (BCB)' : 'Câmbio estimado (referência)';
+                document.getElementById('sum-fx-rate').textContent = 'R$ ' + simState.fxRate.toFixed(4).replace('.', ',');
+
+                const pixRow = document.getElementById('sum-pix-row');
+                const payNote = document.getElementById('sum-pay-note');
+                if (simState.payment === 'pix') {
+                    const discount = rawBRL * 0.10;
+                    finalBRL = rawBRL - discount;
+                    pixRow.classList.remove('hidden');
+                    pixRow.classList.add('flex');
+                    document.getElementById('sum-pix-val').textContent = '- ' + formatBRL(discount);
+                    payNote.textContent = 'Valor à vista no PIX com 10% de desconto.';
+                } else if (simState.payment === 'credit') {
+                    pixRow.classList.add('hidden');
+                    pixRow.classList.remove('flex');
+                    payNote.textContent = 'Ou até 6x sem juros de ' + formatBRL(finalBRL / 6) + ' no cartão.';
+                } else {
+                    pixRow.classList.add('hidden');
+                    pixRow.classList.remove('flex');
+                    payNote.textContent = 'Ou até 3x sem juros de ' + formatBRL(finalBRL / 3) + ' no boleto.';
+                }
+
+                document.getElementById('sum-total-brl').textContent = formatBRL(finalBRL);
+            }
+
+            // Listeners do Simulador
+            document.querySelectorAll('input[name="simEntity"]').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    simState.entity = radio.value;
+                    if (simState.entity === 'C-Corp') {
+                        simState.nonProfit = false;
+                        document.getElementById('sim-nonprofit').checked = false;
+                    }
+                    renderSimulator();
+                });
+            });
+
+            document.getElementById('sim-nonprofit').addEventListener('change', function (e) {
+                simState.nonProfit = e.target.checked;
+                if (simState.nonProfit) {
+                    simState.entity = 'LLC';
+                    document.querySelector('input[name="simEntity"][value="LLC"]').checked = true;
+                }
+                renderSimulator();
+            });
+
+            document.getElementById('sim-state').addEventListener('change', function (e) {
+                const opt = e.target.options[e.target.selectedIndex];
+                simState.state = opt.value;
+                simState.stateFee = parseInt(opt.getAttribute('data-fee'), 10) || 100;
+                renderSimulator();
+            });
+
+            document.querySelectorAll('.plan-card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    const key = card.getAttribute('data-plan');
+                    simState.plan = key;
+                    simState.planPrice = planMeta[key].price;
+                    renderSimulator();
+                });
+            });
+
+            document.getElementById('partners-minus').addEventListener('click', function () {
+                if (simState.partners > 0) {
+                    simState.partners--;
+                    renderSimulator();
+                }
+            });
+            document.getElementById('partners-plus').addEventListener('click', function () {
+                if (simState.partners < 5) {
+                    simState.partners++;
+                    renderSimulator();
+                }
+            });
+
+            document.querySelectorAll('input[name="simPay"]').forEach(function (radio) {
+                radio.addEventListener('change', function () {
+                    simState.payment = radio.value;
+                    renderSimulator();
+                });
+            });
+
+            // Botão "Simular este cenário" vindo do diagnóstico
+            document.getElementById('res-apply-sim-btn').addEventListener('click', function () {
+                const stateSel = document.getElementById('sim-state');
+                for (let i = 0; i < stateSel.options.length; i++) {
+                    if (stateSel.options[i].value === diagState.recommendedState) {
+                        stateSel.selectedIndex = i;
+                        simState.state = stateSel.options[i].value;
+                        simState.stateFee = parseInt(stateSel.options[i].getAttribute('data-fee'), 10) || 100;
+                        break;
+                    }
+                }
+                simState.plan = diagState.recommendedPlan;
+                simState.planPrice = planMeta[simState.plan].price;
+                renderSimulator();
+                document.getElementById('simulador').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            function buildSimText() {
+                const partnersFee = simState.partners * 50;
+                const totalUSD = simState.planPrice + simState.stateFee + partnersFee;
+                const payLabel = simState.payment === 'pix' ? 'PIX (10% OFF)' : (simState.payment === 'credit' ? 'Cartão (até 6x)' : 'Boleto (até 3x)');
+                return (
+                    'Olá! Montei uma simulação na página da Pledge Ventures e quero avançar:\n\n' +
+                    '*Resumo da simulação:*\n' +
+                    '- Estrutura: ' + (simState.nonProfit ? 'ONG 501(c)3' : simState.entity) + ' em ' + simState.state + '\n' +
+                    '- Pacote: ' + planMeta[simState.plan].name + ' (US$ ' + simState.planPrice + ')\n' +
+                    '- Taxa estatal: US$ ' + simState.stateFee + '\n' +
+                    '- Sócios adicionais: ' + simState.partners + '\n' +
+                    '- Subtotal USD: ' + formatUSD(totalUSD) + '\n' +
+                    '- Pagamento: ' + payLabel + '\n' +
+                    '- Estimativa exibida: ' + document.getElementById('sum-total-brl').textContent + '\n' +
+                    '- Origem: ' + trafficSource
+                );
+            }
+
+            document.getElementById('sim-whatsapp-btn').addEventListener('click', function () {
+                window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildSimText()), '_blank', 'noopener,noreferrer');
+            });
+
+            document.getElementById('nav-whatsapp-btn').addEventListener('click', function () {
+                const msg = 'Olá! Vim pela página da Pledge Ventures (' + trafficSource + ') e gostaria de falar com um especialista.';
+                window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+            });
+
+            function showToast(text) {
+                const toast = document.getElementById('toast');
+                toast.textContent = text;
+                toast.style.opacity = '1';
+                setTimeout(function () {
+                    toast.style.opacity = '0';
+                }, 2500);
+            }
+
+            document.getElementById('sim-copy-btn').addEventListener('click', function () {
+                const text = buildSimText();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        showToast('Resumo copiado para a área de transferência!');
+                    }).catch(function () {
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            });
+
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Resumo copiado para a área de transferência!');
+                } catch (err) {
+                    showToast('Use o botão do WhatsApp para enviar o resumo.');
+                }
+                document.body.removeChild(ta);
+            }
+
+            // FAQ Accordion
+            document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const item = btn.closest('.faq-item');
+                    if (item) item.classList.toggle('open');
+                });
+            });
+
+            // Modal Legal
+            const legalModal = document.getElementById('legal-modal');
+            function toggleLegalModal(show) {
+                legalModal.classList.toggle('hidden', !show);
+                legalModal.classList.toggle('flex', show);
+            }
+            document.getElementById('open-legal-btn').addEventListener('click', function () { toggleLegalModal(true); });
+            document.getElementById('close-legal-btn').addEventListener('click', function () { toggleLegalModal(false); });
+            document.getElementById('ok-legal-btn').addEventListener('click', function () { toggleLegalModal(false); });
+            legalModal.addEventListener('click', function (e) {
+                if (e.target === legalModal) toggleLegalModal(false);
+            });
+
+            // Busca cotação PTAX do BCB com fallback seguro
+            async function fetchPTAX() {
+                try {
+                    const res = await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/1?formato=json');
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length > 0 && data[0].valor) {
+                        const parsed = parseFloat(String(data[0].valor).replace(',', '.'));
+                        if (!isNaN(parsed) && parsed > 1) {
+                            simState.fxRate = parsed;
+                            simState.fxLive = true;
+                            renderSimulator();
+                        }
+                    }
+                } catch (err) {
+                    // Mantém taxa de referência padrão sem quebrar a UI
+                }
+            }
+
+            renderSimulator();
+            fetchPTAX();
+        })();
+    </script>
+</body>
+</html>
